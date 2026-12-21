@@ -51,12 +51,13 @@ node node_modules/ffmpeg-static/install.js
 npm run prepare:mediapipe-assets
 npm run build:native-helpers
 
-# 自签证书（可选但推荐：避免重建后重复授权）
+# 自签证书（可选但推荐：固定签名身份，重建后免重复授权）
+# 默认参数：输出目录 ~/.workbuddy/local-codesign、身份名 "Local Dev Code Signer"、钥匙串密码 "local-sign"
 bash scripts/setup-selfsign.sh
 export NODE_OPTIONS=""            # 必须，否则 dmg 生成失败
-export CSC_NAME="Shiyi Local Signer"
-export CSC_KEYCHAIN="$HOME/.../shiyi-signing.keychain-db"   # 以脚本输出为准
-security unlock-keychain -p shiyi-local "$CSC_KEYCHAIN"
+export CSC_NAME="Local Dev Code Signer"
+export CSC_KEYCHAIN="$HOME/.workbuddy/local-codesign/local-codesign.keychain-db"
+security unlock-keychain -p "local-sign" "$CSC_KEYCHAIN"
 
 npx tsc && npx vite build --config vite.config.ts
 npm run normalize:electron-main-cjs && npm run smoke:electron-main-cjs
@@ -70,6 +71,17 @@ open -a "/Applications/MAC录屏.app"
 ```
 
 **首次启动后必须手动授权**：系统设置 → 隐私与安全性 → 「录屏与系统录音」和「辅助功能」给 MAC录屏 打开开关，然后退出重开。这一步只能由用户本人完成。
+
+**换签名身份后**需清掉旧授权记录再重授一次：
+
+```bash
+tccutil reset ScreenCapture com.macrecording.app
+tccutil reset Accessibility com.macrecording.app
+```
+
+**更省事的方式**：Skill「录屏适配mac」的 `scripts/install-mac-recording.sh` 已封装以上全流程（含补丁自动应用），一条命令装完。
+
+> 构建也可用 `scripts/install-mac-recording.sh` 里同样的自签参数，无需手动填钥匙串路径。
 
 ## 已知限制
 
