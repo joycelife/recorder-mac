@@ -50,8 +50,8 @@
 			"checkingTitle": "Checking for updates...",
 			"downloadingTitle": "Downloading update...",
 			"errorTitle": "Update check failed. Click to retry.",
-			"upToDateTitle": "Shiyi Recorder {{version}} is up to date.",
-			"availableTitle": "Shiyi Recorder {{version}} is available.",
+			"upToDateTitle": "MAC录屏 {{version}} is up to date.",
+			"availableTitle": "MAC录屏 {{version}} is available.",
 			"availableGenericTitle": "An update is available."
 		},
 		"startStage": {
@@ -77,10 +77,10 @@
 		"share": "Share"
 	},
 	"permissions": {
-		"screenRecordingNeeded": "Shiyi Recorder needs Screen Recording permission before you start. System Settings has been opened. After enabling it, quit and reopen Shiyi Recorder.",
-		"screenRecordingMissing": "Screen Recording permission is still missing. System Settings has been opened again. Enable it, then quit and reopen Shiyi Recorder before recording.",
-		"accessibilityNeeded": "Shiyi Recorder also needs Accessibility permission for cursor tracking. System Settings has been opened. After enabling it, quit and reopen Shiyi Recorder.",
-		"accessibilityMissing": "Accessibility permission is still missing. System Settings has been opened again. Enable it, then quit and reopen Shiyi Recorder before recording.",
+		"screenRecordingNeeded": "MAC录屏 needs Screen Recording permission before you start. System Settings has been opened. After enabling it, quit and reopen MAC录屏.",
+		"screenRecordingMissing": "Screen Recording permission is still missing. System Settings has been opened again. Enable it, then quit and reopen MAC录屏 before recording.",
+		"accessibilityNeeded": "MAC录屏 also needs Accessibility permission for cursor tracking. System Settings has been opened. After enabling it, quit and reopen MAC录屏.",
+		"accessibilityMissing": "Accessibility permission is still missing. System Settings has been opened again. Enable it, then quit and reopen MAC录屏 before recording.",
 		"selectSource": "Please select a source to record",
 		"systemAudioUnavailable": "System audio is not available for this source. Recording will continue without system audio.",
 		"microphoneDenied": "Microphone access was denied. Recording will continue without microphone audio.",

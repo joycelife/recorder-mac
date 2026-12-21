@@ -213,10 +213,10 @@ function createDownloadingUpdateToastPayload(
 		phase: "downloading",
 		detail:
 			normalizedProgress >= 100
-				? "Finishing the update download. Shiyi Recorder will restart as soon as the installer is ready."
+				? "Finishing the update download. MAC录屏 will restart as soon as the installer is ready."
 				: remainingMb !== null
-					? `${remainingMb.toFixed(1)} MB left before Shiyi Recorder restarts.`
-					: "Downloading the update now. Shiyi Recorder will restart when it finishes.",
+					? `${remainingMb.toFixed(1)} MB left before MAC录屏 restarts.`
+					: "Downloading the update now. MAC录屏 will restart when it finishes.",
 		delayMs: UPDATE_REMINDER_DELAY_MS,
 		progressPercent: normalizedProgress,
 		transferredBytes,
@@ -413,7 +413,7 @@ export async function downloadAvailableUpdate(
 	setUpdateStatusSummary({
 		status: "downloading",
 		availableVersion,
-		detail: `Downloading Shiyi Recorder ${availableVersion}`,
+		detail: `Downloading MAC录屏 ${availableVersion}`,
 	});
 	emitUpdateToastState(
 		sendToRenderer,
@@ -525,7 +525,7 @@ async function showAvailableUpdateDialog(
 	const result = await showMessageBox(getMainWindow, {
 		type: "info",
 		title: "Update Available",
-		message: `Shiyi Recorder ${version} is available.`,
+		message: `MAC录屏 ${version} is available.`,
 		detail: "Install and restart now, or remind me later.",
 		buttons: ["Install & Restart", "Later"],
 		defaultId: 0,
@@ -551,8 +551,8 @@ async function showDownloadedUpdateDialog(
 		type: "info",
 		title: "Update Ready",
 		message: isPreview
-			? `Shiyi Recorder ${version} is ready to install.`
-			: `Shiyi Recorder ${version} has been downloaded.`,
+			? `MAC录屏 ${version} is ready to install.`
+			: `MAC录屏 ${version} has been downloaded.`,
 		detail: isPreview
 			? "Development preview of the native update prompt. No real update will be installed."
 			: "Install and restart now, or remind me later.",
@@ -675,7 +675,7 @@ export function setupAutoUpdates(
 		setUpdateStatusSummary({
 			status: "available",
 			availableVersion: info.version,
-			detail: `Shiyi Recorder ${info.version} is available.`,
+			detail: `MAC录屏 ${info.version} is available.`,
 		});
 		if (skippedVersion === info.version) {
 			manualCheckRequested = false;
@@ -705,7 +705,7 @@ export function setupAutoUpdates(
 		setUpdateStatusSummary({
 			status: "up-to-date",
 			availableVersion: null,
-			detail: `Shiyi Recorder ${app.getVersion()} is up to date.`,
+			detail: `MAC录屏 ${app.getVersion()} is up to date.`,
 		});
 		clearVisibleUpdateToast(sendToRenderer);
 		manualCheckRequested = false;
@@ -720,7 +720,7 @@ export function setupAutoUpdates(
 		setUpdateStatusSummary({
 			status: "downloading",
 			availableVersion,
-			detail: `Downloading Shiyi Recorder ${availableVersion}`,
+			detail: `Downloading MAC录屏 ${availableVersion}`,
 		});
 		writeUpdaterLog(
 			`Download progress for ${availableVersion}: ${progress.percent.toFixed(1)}%`,
@@ -776,7 +776,7 @@ export function setupAutoUpdates(
 		setUpdateStatusSummary({
 			status: "ready",
 			availableVersion: info.version,
-			detail: `Shiyi Recorder ${info.version} is ready to install.`,
+			detail: `MAC录屏 ${info.version} is ready to install.`,
 		});
 		clearDeferredReminderTimer();
 

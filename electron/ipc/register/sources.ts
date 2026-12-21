@@ -15,6 +15,7 @@ import {
 	stopWindowBoundsCapture,
 } from "../cursor/bounds";
 import { reassertHudOverlayMousePassthrough } from "../../windows";
+import { enterRegionAdjustMode, exitRegionAdjustMode, hideRegionFrame, showRegionFrameForSource } from "../../regionFrame";
 
 const execFileAsync = promisify(execFile);
 const SOURCE_LIST_CACHE_TTL_MS = 1200;
@@ -83,8 +84,8 @@ export function registerSourceHandlers({
 			[
 				app.getName(),
 				"Recordly",
-				"十一录屏",
-				"Shiyi Recorder",
+				"MAC录屏",
+				"MAC录屏",
 				...BrowserWindow.getAllWindows().flatMap((win) => {
 					const title = win.getTitle().trim();
 					return title ? [title] : [];
@@ -310,6 +311,15 @@ export function registerSourceHandlers({
 	ipcMain.handle("select-source", (_, source: SelectedSource) => {
 		setSelectedSource(source);
 		broadcastSelectedSourceChange();
+		// Custom region: show the red frame and enter click-to-expand adjust mode.
+		// Any other source type: remove both the frame and the adjust overlay.
+		if (source?.captureRegion) {
+			showRegionFrameForSource(source);
+			enterRegionAdjustMode(source);
+		} else {
+			exitRegionAdjustMode();
+			hideRegionFrame();
+		}
 		stopWindowBoundsCapture();
 		const sourceSelectorWin = getSourceSelectorWindow();
 		if (sourceSelectorWin) {

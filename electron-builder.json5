@@ -1,7 +1,7 @@
 // @see - https://www.electron.build/configuration/configuration
 {
   "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
-  "appId": "io.shiyi.recorder",
+  "appId": "com.macrecording.app",
   "electronUpdaterCompatibility": ">=2.16",
   "asar": true,
   "asarUnpack": [
@@ -10,7 +10,7 @@
     "node_modules/uiohook-napi/**",
     "electron/native/**"
   ],
-  "productName": "十一录屏",
+  "productName": "MAC录屏",
   "npmRebuild": true,
   "buildDependenciesFromSource": true,
   "compression": "normal",
@@ -65,9 +65,9 @@
     "icon": "icons/icons/mac/icon.icns",
     "artifactName": "${productName}-${arch}.${ext}",
     "extendInfo": {
-      "NSAudioCaptureUsageDescription": "Shiyi Recorder needs audio capture permission to record system audio.",
-      "NSCameraUsageDescription": "Shiyi Recorder needs camera access to record webcam video.",
-      "NSMicrophoneUsageDescription": "Shiyi Recorder needs microphone access to record voice audio.",
+      "NSAudioCaptureUsageDescription": "MAC录屏 需要系统音频录制权限，用于录制系统声音。",
+      "NSCameraUsageDescription": "MAC录屏 需要摄像头权限，用于录制人像画面。",
+      "NSMicrophoneUsageDescription": "MAC录屏 需要麦克风权限，用于录制语音。",
       "NSCameraUseContinuityCameraDeviceType": true,
       "com.apple.security.device.audio-input": true
     }
@@ -86,7 +86,7 @@
     ],
     "icon": "branding/shiyi.ico"
     ,
-    "executableName": "十一录屏",
+    "executableName": "MAC录屏",
     "artifactName": "${productName}-windows-${arch}.${ext}"
   }
 }

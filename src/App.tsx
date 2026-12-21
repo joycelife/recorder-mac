@@ -62,8 +62,8 @@ function WindowContent() {
 	useEffect(() => {
 		document.title =
 			windowType === "editor"
-				? t("app.editorTitle", "Shiyi Recorder Editor")
-				: t("app.name", "Shiyi Recorder");
+				? t("app.editorTitle", "MAC录屏 编辑器")
+				: t("app.name", "MAC录屏");
 	}, [windowType, t]);
 
 	switch (windowType) {
@@ -90,12 +90,12 @@ function WindowContent() {
 					<div className="flex items-center gap-4 rounded-2xl border border-foreground/10 bg-foreground/5 px-6 py-5 shadow-2xl shadow-black/30 backdrop-blur-xl">
 						<img
 							src={appIconSrc}
-							alt={t("app.name", "Shiyi Recorder")}
+							alt={t("app.name", "MAC录屏")}
 							className="h-12 w-12 rounded-xl"
 						/>
 						<div>
 							<h1 className="text-xl font-semibold tracking-tight">
-								{t("app.name", "Shiyi Recorder")}
+								{t("app.name", "MAC录屏")}
 							</h1>
 							<p className="text-sm text-foreground/65">
 								{t("app.subtitle", "Screen recording and editing")}

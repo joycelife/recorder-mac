@@ -26,6 +26,12 @@ export function registerRegionSelectorHandlers() {
 	let selected: SelectedSource | null = null;
 	let saving = Promise.resolve();
 	let rejectSelection: ((error: Error) => void) | null = null;
+	// macOS: entering native fullscreen flips the display metrics, which used to
+	// fire our own display-metrics-changed handler and immediately close the
+	// freshly opened selector. The selector now covers the display with a
+	// frameless alwaysOnTop window instead of native fullscreen, so metrics
+	// changes are not a valid cancel signal on darwin.
+	const cancelOnDisplayMetricsChanged = process.platform !== "darwin";
 	const settingsPath = () => path.join(app.getPath("userData"), "capture-region.json");
 	const close = (value: SelectedSource | null, error?: Error) => {
 		generation++;
@@ -53,7 +59,7 @@ export function registerRegionSelectorHandlers() {
 		const cancelled = new Promise<SelectedSource | null>((resolve, reject) => { finish = resolve; rejectSelection = reject; });
 		const cancelPreparation = () => { if (version === generation) close(null); };
 		screen.on("display-removed", cancelPreparation);
-		screen.on("display-metrics-changed", cancelPreparation);
+		if (cancelOnDisplayMetricsChanged) screen.on("display-metrics-changed", cancelPreparation);
 		event.sender.once("destroyed", cancelPreparation);
 		cleanupPreparation = () => {
 			screen.removeListener("display-removed", cancelPreparation);
@@ -116,7 +122,7 @@ export function registerRegionSelectorHandlers() {
 				movable: false,
 				hasShadow: false,
 				show: false,
-				fullscreen: true,
+				fullscreen: process.platform !== "darwin",
 				webPreferences: {
 					preload: path.join(path.dirname(fileURLToPath(import.meta.url)), "preload.mjs"),
 					nodeIntegration: false,
@@ -127,12 +133,17 @@ export function registerRegionSelectorHandlers() {
 			selector = win;
 			win.setAlwaysOnTop(true, "screen-saver");
 			win.setContentProtection(true);
+			if (process.platform === "darwin") {
+				win.setBounds?.(display.bounds);
+				win.setVisibleOnAllWorkspaces?.(true, { visibleOnFullScreen: true });
+				win.setFullScreenable?.(false);
+			}
 			const cancel = () => { if (version === generation) close(null); };
 			win.on("unresponsive", () => { if (version === generation) close(null, new Error("选区未响应，请重试")); });
 			win.webContents.on("render-process-gone", () => { if (version === generation) close(null, new Error("选区窗口已退出，请重试")); });
 			win.webContents.on("before-input-event", (e, input) => { if (input.type === "keyDown" && input.key === "Escape") { e.preventDefault(); cancel(); } });
 			screen.on("display-removed", cancel);
-			screen.on("display-metrics-changed", cancel);
+			if (cancelOnDisplayMetricsChanged) screen.on("display-metrics-changed", cancel);
 			event.sender.once("destroyed", cancel);
 			win.on("closed", () => {
 				screen.removeListener("display-removed", cancel);

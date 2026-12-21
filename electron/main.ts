@@ -58,6 +58,7 @@ import {
 	setHudOverlayRecordingActive,
 	showUpdateToastWindow,
 } from "./windows";
+import { exitRegionAdjustMode, hideRegionFrame } from "./regionFrame";
 
 const electronMainDir = path.dirname(fileURLToPath(import.meta.url));
 const IS_SMOKE_EXPORT = process.env.RECORDLY_SMOKE_EXPORT === "1";
@@ -524,22 +525,22 @@ function syncDockIcon() {
 function getUpdateNotificationTitle(payload: UpdateToastPayload) {
 	switch (payload.phase) {
 		case "available":
-			return `Shiyi Recorder ${payload.version} is available`;
+			return `MAC录屏 ${payload.version} is available`;
 		case "downloading":
-			return `Downloading Shiyi Recorder ${payload.version}`;
+			return `Downloading MAC录屏 ${payload.version}`;
 		case "ready":
-			return `Shiyi Recorder ${payload.version} is ready`;
+			return `MAC录屏 ${payload.version} is ready`;
 		case "error":
-			return `Shiyi Recorder ${payload.version} needs attention`;
+			return `MAC录屏 ${payload.version} needs attention`;
 	}
 }
 
 function getUpdateNotificationBody(payload: UpdateToastPayload) {
 	switch (payload.phase) {
 		case "available":
-			return "Click to install the update and restart Shiyi Recorder.";
+			return "Click to install the update and restart MAC录屏.";
 		case "downloading":
-			return "Shiyi Recorder is downloading the update and will restart when it is ready.";
+			return "MAC录屏 is downloading the update and will restart when it is ready.";
 		case "ready":
 			return "Click to install the downloaded update and restart.";
 		case "error":
@@ -714,7 +715,7 @@ ipcMain.handle("check-for-app-updates", async () => {
 function updateTrayMenu(recording: boolean = false) {
 	if (!tray) return;
 	const trayIcon = recording ? getRecordingTrayIcon() : getDefaultTrayIcon();
-	const trayToolTip = recording ? `Recording: ${selectedSourceName}` : "Shiyi Recorder";
+	const trayToolTip = recording ? `Recording: ${selectedSourceName}` : "MAC录屏";
 	const menuTemplate = recording
 		? [
 				{
@@ -820,14 +821,24 @@ function createEditorWindowWrapper() {
 
 		event.preventDefault();
 
+		// If this close was triggered by app.quit(), the prevented close aborts
+		// the quit sequence. Resume quitting once the user resolves the prompt,
+		// otherwise the app is left running with no windows (macOS keeps the
+		// process alive). Cancel keeps the app running and clears the flag.
+		const resumeQuitIfNeeded = () => {
+			if (!isAppQuitting) return;
+			isAppQuitting = false;
+			setImmediate(() => app.quit());
+		};
+
 		const choice = dialog.showMessageBoxSync(editorWindow, {
 			type: "warning",
-			buttons: ["Save & Close", "Discard & Close", "Cancel"],
+			buttons: ["保存并关闭", "不保存并关闭", "取消"],
 			defaultId: 0,
 			cancelId: 2,
-			title: "Unsaved Changes",
-			message: "You have unsaved changes.",
-			detail: "Do you want to save your project before closing?",
+			title: "未保存的更改",
+			message: "项目有未保存的更改。",
+			detail: "关闭前是否保存项目？",
 		});
 
 		if (choice === 0) {
@@ -835,10 +846,16 @@ function createEditorWindowWrapper() {
 			ipcMain.once("save-before-close-done", (_event, saved: boolean) => {
 				if (saved) {
 					closeEditorWindowBypassingUnsavedPrompt(editorWindow);
+					resumeQuitIfNeeded();
+				} else {
+					isAppQuitting = false;
 				}
 			});
 		} else if (choice === 1) {
 			closeEditorWindowBypassingUnsavedPrompt(editorWindow);
+			resumeQuitIfNeeded();
+		} else {
+			isAppQuitting = false;
 		}
 	});
 
@@ -853,9 +870,14 @@ function createSourceSelectorWindowWrapper() {
 	return sourceSelectorWindow;
 }
 
+// Set while an app.quit() sequence is in flight so a close handler that
+// prevents the window close (unsaved-changes prompt) can resume quitting.
+let isAppQuitting = false;
+
 // On macOS, applications and their menu bar stay active until the user quits
 // explicitly with Cmd + Q.
 app.on("before-quit", () => {
+	isAppQuitting = true;
 	killWindowsCaptureProcess();
 	showCursor();
 	cleanupNativeVideoExportSessions();
@@ -977,9 +999,14 @@ app.whenReady().then(async () => {
 			updateTrayMenu(recording);
 			if (recording) {
 				reassertHudOverlayMouseState();
+				exitRegionAdjustMode();
 			}
 			if (!recording) {
 				restoreWindowSafely(mainWindow);
+				// Region frame marks the capture area while armed/recording; remove it
+				// once recording stops or is cancelled.
+				exitRegionAdjustMode();
+				hideRegionFrame();
 			}
 		},
 	);

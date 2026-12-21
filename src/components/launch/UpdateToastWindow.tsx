@@ -48,15 +48,15 @@ function getToastTitle(payload: UpdateToastPayload) {
 
 	switch (payload.phase) {
 		case "available":
-			return `Shiyi Recorder ${payload.version} is available`;
+			return `MAC录屏 ${payload.version} is available`;
 		case "downloading":
-			return `Installing Shiyi Recorder ${payload.version}`;
+			return `Installing MAC录屏 ${payload.version}`;
 		case "ready":
-			return `Shiyi Recorder ${payload.version} is ready`;
+			return `MAC录屏 ${payload.version} is ready`;
 		case "error":
 			return payload.primaryAction === "retry-check"
 				? "Could not check for updates"
-				: `Shiyi Recorder ${payload.version} needs attention`;
+				: `MAC录屏 ${payload.version} needs attention`;
 	}
 }
 

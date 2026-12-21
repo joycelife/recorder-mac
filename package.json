@@ -1,7 +1,7 @@
 {
 	"name": "shiyi-recorder",
-	"productName": "十一录屏",
-	"description": "十一录屏：自由选区录制、独立人像编辑与视频导出。基于 Recordly。",
+	"productName": "MAC录屏",
+	"description": "MAC录屏：自由选区录制、独立人像编辑与视频导出。基于 Recordly（上游：十一录屏 / Shiyi Recorder）。",
 	"author": "十一录屏 contributors",
 	"private": true,
 	"version": "0.1.0-beta.2",

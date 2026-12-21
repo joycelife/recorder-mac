@@ -528,8 +528,8 @@ export function useScreenRecorder(): UseScreenRecorderReturn {
 			await window.electronAPI.openScreenRecordingPreferences();
 			alert(
 				options.startup
-					? "Shiyi Recorder needs Screen Recording permission before you start. System Settings has been opened. After enabling it, quit and reopen Shiyi Recorder."
-					: "Screen Recording permission is still missing. System Settings has been opened again. Enable it, then quit and reopen Shiyi Recorder before recording.",
+					? "MAC录屏 needs Screen Recording permission before you start. System Settings has been opened. After enabling it, quit and reopen MAC录屏."
+					: "Screen Recording permission is still missing. System Settings has been opened again. Enable it, then quit and reopen MAC录屏 before recording.",
 			);
 			return false;
 		}
@@ -551,8 +551,8 @@ export function useScreenRecorder(): UseScreenRecorderReturn {
 		await window.electronAPI.openAccessibilityPreferences();
 		alert(
 			options.startup
-				? "Shiyi Recorder also needs Accessibility permission for cursor tracking. System Settings has been opened. After enabling it, quit and reopen Shiyi Recorder."
-				: "Accessibility permission is still missing. System Settings has been opened again. Enable it, then quit and reopen Shiyi Recorder before recording.",
+				? "MAC录屏 also needs Accessibility permission for cursor tracking. System Settings has been opened. After enabling it, quit and reopen MAC录屏."
+				: "Accessibility permission is still missing. System Settings has been opened again. Enable it, then quit and reopen MAC录屏 before recording.",
 		);
 
 		return false;

@@ -127,6 +127,15 @@ export function isHudOverlayMousePassthroughSupported(): boolean {
 		return false;
 	}
 
+	// macOS: hover forwarding (setIgnoreMouseEvents(true, { forward: true })) is
+	// not reliable for a transparent full-screen alwaysOnTop window. When it
+	// fails the HUD is either permanently click-through (bar unusable) or the
+	// full-screen window keeps swallowing clicks after one hover. Use the
+	// bounded interactive HUD layout instead (same fallback path as Linux).
+	if (process.platform === "darwin") {
+		return false;
+	}
+
 	const build = getWindowsBuildNumber();
 	if (build !== null && build < 22000) {
 		return false;
@@ -852,7 +861,7 @@ export function createEditorWindow(): BrowserWindow {
 		resizable: true,
 		alwaysOnTop: false,
 		skipTaskbar: false,
-		title: "十一录屏",
+		title: "MAC录屏",
 		show: false,
 		backgroundColor: "#000000",
 		webPreferences: {

@@ -68,7 +68,7 @@ export function FeedbackDialog() {
 					</DialogDescription>
 				</DialogHeader>
 				<div className="mt-4 space-y-4">
-					<p className="text-sm text-muted-foreground">十一录屏 / Shiyi Recorder · 基于 Recordly（webadderall），源自 OpenScreen（Siddharth Vaddem）。遵循随软件提供的 AGPLv3 与原始署名。</p>
+					<p className="text-sm text-muted-foreground">MAC录屏 / MAC录屏 · 基于 Recordly（webadderall），源自 OpenScreen（Siddharth Vaddem）。遵循随软件提供的 AGPLv3 与原始署名。</p>
 
 					<Button
 						type="button"

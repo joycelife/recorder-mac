@@ -50,8 +50,8 @@
 			"checkingTitle": "正在检查更新...",
 			"downloadingTitle": "正在下载更新...",
 			"errorTitle": "检查更新失败。点击重试。",
-			"upToDateTitle": "十一录屏 {{version}} 已是最新版本。",
-			"availableTitle": "十一录屏 {{version}} 可更新。",
+			"upToDateTitle": "MAC录屏 {{version}} 已是最新版本。",
+			"availableTitle": "MAC录屏 {{version}} 可更新。",
 			"availableGenericTitle": "有可用更新。"
 		},
 		"startStage": {
@@ -77,10 +77,10 @@
 		"share": "共享"
 	},
 	"permissions": {
-		"screenRecordingNeeded": "十一录屏 需要屏幕录制权限才能开始。系统设置已打开。启用后请退出并重新打开 十一录屏。",
-		"screenRecordingMissing": "屏幕录制权限仍然缺失。系统设置已再次打开。请启用权限，然后退出并重新打开 十一录屏。",
-		"accessibilityNeeded": "十一录屏 还需要辅助功能权限以跟踪光标。系统设置已打开。启用后请退出并重新打开 十一录屏。",
-		"accessibilityMissing": "辅助功能权限仍然缺失。系统设置已再次打开。请启用权限，然后退出并重新打开 十一录屏。",
+		"screenRecordingNeeded": "MAC录屏 需要屏幕录制权限才能开始。系统设置已打开。启用后请退出并重新打开 MAC录屏。",
+		"screenRecordingMissing": "屏幕录制权限仍然缺失。系统设置已再次打开。请启用权限，然后退出并重新打开 MAC录屏。",
+		"accessibilityNeeded": "MAC录屏 还需要辅助功能权限以跟踪光标。系统设置已打开。启用后请退出并重新打开 MAC录屏。",
+		"accessibilityMissing": "辅助功能权限仍然缺失。系统设置已再次打开。请启用权限，然后退出并重新打开 MAC录屏。",
 		"selectSource": "请选择要录制的源",
 		"systemAudioUnavailable": "此源不支持系统音频。将继续录制但不包含系统音频。",
 		"microphoneDenied": "麦克风访问被拒绝。将继续录制但不包含麦克风音频。",

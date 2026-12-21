@@ -1,73 +1,82 @@
-# 十一录屏 · Shiyi Recorder
+# MAC录屏 — macOS 适配版
 
-面向内容创作者的本地录屏与编辑工具，基于 [Recordly](https://github.com/webadderallorg/Recordly) 修改，保留原作者 webadderall 和 OpenScreen 作者 Siddharth Vaddem 的署名。
+把原本只发布 Windows 安装包的屏幕录制工具，在 macOS（Apple Silicon）上打通构建链、修复平台缺陷、完成签名授权并落地安装的完整版本。
 
-**[下载安装 · Windows 64 位](https://github.com/anshuyi/shiyi-recorder/releases/download/v0.1.0-beta.2/Shiyi-Recorder-0.1.0-beta.2-windows-x64-Setup.exe)** · [版本说明与校验文件](https://github.com/anshuyi/shiyi-recorder/releases/tag/v0.1.0-beta.2)
+## 来源与授权（重要）
 
-当前版本：**0.1.0-beta.2 测试版**。Windows 10/11 x64；macOS/Linux 暂不提供安装包。
+本项目是 **anshuyi/shiyi-recorder（十一录屏 / Shiyi Recorder）** 的 macOS 适配与改造版，遵循上游的 **AGPLv3** 协议。
 
-## 下载与安装
+- 上游项目：https://github.com/anshuyi/shiyi-recorder
+- 上游是 **Recordly**（Copyright (C) 2026 webadderall，https://github.com/webadderallorg/Recordly）的独立衍生项目。
+- Recordly 源自 **OpenScreen**（Copyright (c) 2025 Siddharth Vaddem），保留其 MIT 声明。
+- 完整许可证见 [LICENSE.md](LICENSE.md)，第三方组件声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-1. 点击上方 **下载安装 · Windows 64 位**，下载 `Shiyi-Recorder-0.1.0-beta.2-windows-x64-Setup.exe`。
-2. 下载后双击安装，选择安装位置，再从桌面或开始菜单打开“十一录屏”。**不需要安装 Node.js、Git 或其他编程工具。**
-3. 首次使用先在麦克风菜单选择你要用的设备，短录一段并检查回放，再开始正式录制。
+依据 AGPLv3 要求：本项目以相同协议公开全部源码；不得使用 Recordly 的名称或品牌；必须在界面与仓库中保留对上游的署名。上述署名与许可文本均已随仓库与安装包提供。
 
-[直接下载安装包](https://github.com/anshuyi/shiyi-recorder/releases/download/v0.1.0-beta.2/Shiyi-Recorder-0.1.0-beta.2-windows-x64-Setup.exe) · [校验文件 SHA256SUMS](https://github.com/anshuyi/shiyi-recorder/releases/download/v0.1.0-beta.2/SHA256SUMS-windows.txt)
+**本适配版源码**（含下列全部改动）：https://github.com/wh18910316553-ai/recorder-mac
 
-安装包未进行代码签名，Windows 可能显示“未知发布者”；请核对下载来源及校验文件。`Source code (zip)` 和仓库 **Code → Download ZIP** 是源码，不是安装程序。
+## 本适配版做了什么（改动点）
 
-首发包保留纸纹背景、录屏、人像编辑和普通视频导出，不包含专用 NVIDIA CUDA 合成模块；自动更新暂时关闭。旧 Recordly 的视频与项目不会自动迁移，需要从新版打开原项目文件。
+| 类别 | 改动 |
+|---|---|
+| 平台构建 | 打通 macOS arm64 构建链：Node 22 / Xcode CLT / cmake / Electron 国内镜像 / Swift helper / whisper runtime；`export NODE_OPTIONS=""` 规避 electron-builder 锁清理失败 |
+| HUD 缺陷 | `electron/windows.ts`：macOS 关闭"鼠标穿透"，悬浮条从全屏透明窗改为底部居中 860×160，解决点不动、关不掉 |
+| 选区缺陷 | `electron/regionSelector.ts`：macOS 不用原生 fullscreen，改用 `setBounds`+`screen-saver` 层级，且不订阅 `display-metrics-changed`，解决选区窗口 0.4 秒自杀 |
+| 退出缺陷 | `electron/main.ts`：新增 `isAppQuitting`，未保存对话框选完后重新发起退出，解决无窗口残留进程；对话框本地化为中文 |
+| 新功能 | `electron/regionFrame.ts`：自定义区域红色虚线框（点击穿透、内容保护不入镜）+ 选区确认后进入调整态，点击屏幕任意点扩大区域并持久化 |
+| 品牌 | 应用名改为「MAC录屏」，Bundle ID `com.macrecording.app`，中英文界面文案统一；保留 AGPL 署名 |
+| 签名 | 提供 `scripts/setup-selfsign.sh`：自签证书固定签名身份，重建后 TCC（录屏/辅助功能）授权不失效 |
 
-## 已有能力
+详细逐文件改动与复现命令见 [HANDOFF.md](HANDOFF.md)（若随仓库提供）与本仓库提交历史。
 
-- 鼠标自由选择录屏区域，编辑时拖动与缩放录屏画面。
-- 独立摄像头画面，支持移动、缩放与裁剪。
-- 背景、光标效果、时间线编辑和视频导出。
-- 麦克风伴随音频完整保存后才加载；保存完成及明确重试会刷新同路径声音，避免播放器沿用半成品的错误时长。
-- 麦克风开启但启动失败时取消录制启动；不会自动降级为无声录制。重启后按当前设备重新确认选择，无法唯一匹配时要求重选。
-- 结束录制后先保存完整声音再进入编辑器；播放时显示“正在准备音频”，失败可重试。录制中麦克风失效会提示并停止保存已有素材。
+## 环境要求
 
-自动测试已通过 965 项；上一版真实麦克风阵列连续录制约 481 秒未检测到中断。各版安装包的回放、完整音轨保存与导出验收见下方发行验收表。摄像头、其他麦克风及不同电脑的兼容性尚未全面实测。
+- macOS 13+，Apple Silicon（arm64）
+- Node.js 22+、Xcode Command Line Tools、`python3 -m pip install --user cmake`
+- 约 10 分钟构建时间；首次需用户手动在系统设置中授权
 
-Windows Server 上的额外自动验收尚未通过：本轮服务器生成的安装程序启动崩溃，公开下载包的服务器验证也未取得完整日志。已记录对应 Actions 运行；不能把本机 Windows 安装结果视为所有电脑均已验证。当前公开文件是安装测试版。
+## 构建与安装
 
-具体测试范围和已知限制见 [发行验收表](docs/release-readiness.md)；当前为测试版，建议先确认自己设备上的短录制和导出效果。
-
-## 下载源码
-
-在仓库页面点击 **Code → Download ZIP**，或执行：
-
-```powershell
-git clone https://github.com/anshuyi/shiyi-recorder.git
-cd shiyi-recorder
-```
-
-下载源码后需要按下方步骤安装依赖才能运行；ZIP 是源码，不是双击安装程序。
-
-## 开发与构建
-
-Windows 10/11 x64、Node.js 22、npm、Git，以及 Visual Studio 2022 C++ 桌面开发工具和 Windows SDK、CMake。原生运行时构建需要网络；可选 CUDA 加速取决于构建环境。
-
-```powershell
+```bash
+git clone https://github.com/wh18910316553-ai/recorder-mac.git
+cd recorder-mac
 npm ci --ignore-scripts
-node node_modules/electron/install.js
+python3 -m pip install --user cmake
+export PATH="$HOME/.local/lib/python3.13/site-packages/cmake/data/bin:$PATH"
+
+# Electron 二进制用国内镜像（官方源慢且易坏）
+curl -fL -o /tmp/electron.zip "https://cdn.npmmirror.com/binaries/electron/39.2.7/electron-v39.2.7-darwin-arm64.zip"
+rm -rf node_modules/electron/dist && unzip -q /tmp/electron.zip -d node_modules/electron/dist
 node node_modules/ffmpeg-static/install.js
-npx electron-builder install-app-deps
-npm run dev
+npm run prepare:mediapipe-assets
+npm run build:native-helpers
+
+# 自签证书（可选但推荐：避免重建后重复授权）
+bash scripts/setup-selfsign.sh
+export NODE_OPTIONS=""            # 必须，否则 dmg 生成失败
+export CSC_NAME="Shiyi Local Signer"
+export CSC_KEYCHAIN="$HOME/.../shiyi-signing.keychain-db"   # 以脚本输出为准
+security unlock-keychain -p shiyi-local "$CSC_KEYCHAIN"
+
+npx tsc && npx vite build --config vite.config.ts
+npm run normalize:electron-main-cjs && npm run smoke:electron-main-cjs
+npx electron-builder --mac --arm64
+
+# 安装
+hdiutil attach release/MAC录屏-arm64.dmg -mountpoint /tmp/macrec-dmg -nobrowse
+cp -R /tmp/macrec-dmg/MAC录屏.app /Applications/
+hdiutil detach /tmp/macrec-dmg
+open -a "/Applications/MAC录屏.app"
 ```
 
-本地预览安装包：`npm run build:public:win -- --preview`。脚本会准备校验过的 FFmpeg/FFprobe 和 MediaPipe、编译原生辅助程序、检查类型、构建界面与 Electron、校验 CJS 入口、检查公开资源与本机路径、生成 Windows NSIS 安装包和 SHA256 清单。预览构建不上传。
+**首次启动后必须手动授权**：系统设置 → 隐私与安全性 → 「录屏与系统录音」和「辅助功能」给 MAC录屏 打开开关，然后退出重开。这一步只能由用户本人完成。
 
-正式候选包：`npm run build:public:win`，需要仓库、素材及实机验收记录齐全。输出在 `release/`。自动更新暂时关闭，避免跳转到原项目。
+## 已知限制
 
-开发检查：`npm test`、`npx tsc --noEmit`、`npm run check:public -- --source-only`。重启变更地址的模拟麦克风测试：`npm run smoke:recording-audio-restart`，使用虚拟设备并静音输出，不记录私人声音。
+- 录制生成的 WebM 仅含视频轨（无系统音频），编辑器会提示"声音异常"——属上游既有行为。
+- 录制中实时扩大区域尚未实现（当前为选区确认后的一次性调整态）。
+- 自签证书需在本机信任一次；换机器或换签名身份需重新授权。
 
-## 旧项目与数据
+## 许可
 
-新版使用独立应用身份及数据目录，不覆盖原 Recordly 的录制素材。保留 `.recordly` 项目文件格式；需要从新版打开原项目文件。首次使用请在麦克风菜单选好设备，先短录一次并确认回放。
-
-不要把整个工作文件夹直接上传。私人录音、诊断证据、`.tmp`、`outputs`、安装包和签名凭据不属于源码。详见 [发布步骤](RELEASING.md) 与 [隐私说明](SECURITY.md)。
-
-## 来源与许可
-
-遵循保留的 [LICENSE.md](LICENSE.md)，其中包含 AGPLv3、原项目品牌与署名要求、OpenScreen 的 MIT 声明。实际分发组件与素材说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。原项目介绍另存于 [上游 README](docs/UPSTREAM_README.md)，不代表本衍生版已支持或验证相同的发行渠道。
+AGPLv3。见 [LICENSE.md](LICENSE.md)。

@@ -489,6 +489,12 @@ contextBridge.exposeInMainWorld("electronAPI", {
     cancelCaptureRegion: () => ipcRenderer.invoke("cancel-capture-region"),
     getCaptureRegionContext: () => ipcRenderer.invoke("get-capture-region-context"),
     finishCaptureRegion: (value: unknown) => ipcRenderer.invoke("finish-capture-region", value),
+    regionAdjustClick: (point: { x: number; y: number }) => {
+        ipcRenderer.send("region-adjust-click", point);
+    },
+    finishRegionAdjust: () => {
+        ipcRenderer.send("finish-region-adjust");
+    },
 
 	selectSource: (source: ProcessedDesktopSource) => {
 		return ipcRenderer.invoke("select-source", source);

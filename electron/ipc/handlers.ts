@@ -1,4 +1,5 @@
 import { registerRegionSelectorHandlers } from "../regionSelector";
+import { registerRegionFrameHandlers } from "../regionFrame";
 import { BrowserWindow } from "electron";
 import { registerAssetHandlers } from "./register/assets";
 import { registerCaptionHandlers } from "./register/captions";
@@ -71,4 +72,5 @@ export function registerIpcHandlers(
 	registerProjectHandlers();
 	registerSettingsHandlers();
 	registerRegionSelectorHandlers();
+	registerRegionFrameHandlers();
 }
