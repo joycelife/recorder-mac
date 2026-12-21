@@ -29,7 +29,7 @@
 
 ## 四、构建与签名配套
 
-8. `scripts/setup-selfsign.sh`（随 Skill 提供）— 生成自签代码签名证书、专用钥匙串、信任根并加入搜索链，使 DR 变为 `identifier ... and certificate root = H"...`，重建覆盖安装后 TCC 授权不失效（已实证）。
+8. `scripts/setup-selfsign.sh` — 生成自签代码签名证书、专用钥匙串、信任根并加入搜索链，使 DR 变为 `identifier ... and certificate root = H"...`，重建覆盖安装后 TCC 授权不失效（已实证）。
 9. 构建流程增加：`export NODE_OPTIONS=""`（规避宿主注入的 fs shim 导致 electron-builder 锁清理失败）、Electron 国内镜像下载、cmake 走 user-site PATH。
 
 ## 未改动
